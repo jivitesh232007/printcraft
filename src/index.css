@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/* Floating Product Animation */
+
+@keyframes float {
+
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+
+}
+
+.float-1 {
+  animation: float 5s ease-in-out infinite;
+  animation-delay: 0s;
+}
+
+.float-2 {
+  animation: float 6s ease-in-out infinite;
+  animation-delay: .5s;
+}
+
+.float-3 {
+  animation: float 5.5s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.float-4 {
+  animation: float 6.5s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+.float-5 {
+  animation: float 5.8s ease-in-out infinite;
+  animation-delay: 2s;
+}
