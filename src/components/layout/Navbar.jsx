@@ -1,12 +1,14 @@
 import Container from "../ui/Container";
 import { Menu } from "lucide-react";
 
+import { Link } from "react-router-dom";
+
 const navLinks = [
-  "Products",
-  "Services",
-  "Portfolio",
-  "About",
-  "Contact",
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about" },
+  { name: "Services", path: "/services" },
+  { name: "Portfolio", path: "/portfolio" },
+  { name: "Contact", path: "/contact" },
 ];
 
 export default function Navbar() {
@@ -45,14 +47,17 @@ export default function Navbar() {
 
           <ul className="hidden items-center gap-10 lg:flex">
 
-            {navLinks.map((item) => (
-              <li
-                key={item}
-                className="cursor-pointer text-[15px] font-medium text-gray-700 transition-all duration-300 hover:text-[#FF6B00]"
-              >
-                {item}
-              </li>
-            ))}
+           {navLinks.map((item) => (
+
+  <Link
+    key={item.name}
+    to={item.path}
+    className="text-[15px] font-medium text-gray-700 transition-all duration-300 hover:text-[#FF6B00]"
+  >
+    {item.name}
+  </Link>
+
+))}
 
           </ul>
 
@@ -72,9 +77,11 @@ export default function Navbar() {
 
             </div>
 
-            <button className="rounded-2xl bg-[#FF6B00] px-8 py-3 font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#E65F00] hover:shadow-xl">
+             <Link
+              to="/quote"
+              className="rounded-2xl bg-[#FF6B00] px-8 py-3 font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#E65F00]">
               Get Quote →
-            </button>
+            </Link>
 
             {/* Mobile Menu */}
 
