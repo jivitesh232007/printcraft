@@ -1,3 +1,5 @@
+import Badge from "./Badge";
+
 export default function SectionHeading({
   badge,
   title,
@@ -5,15 +7,11 @@ export default function SectionHeading({
   center = true,
 }) {
   return (
-    <div className={center ? "text-center" : ""}>
+    <div className={center ? "mb-16 text-center" : "mb-16"}>
 
-      {badge && (
-        <span className="inline-block rounded-full bg-orange-100 px-4 py-2 text-sm font-semibold text-[#FF6B00]">
-          {badge}
-        </span>
-      )}
+      {badge && <Badge>{badge}</Badge>}
 
-      <h2 className="mt-6 text-4xl font-black text-[#181818] md:text-5xl">
+      <h2 className="mt-6 text-4xl font-black leading-tight text-[#181818] md:text-5xl">
         {title}
       </h2>
 

@@ -9,7 +9,8 @@ import Services from "../pages/Services";
 import Portfolio from "../pages/Portfolio";
 import Contact from "../pages/Contact";
 import Quote from "../pages/Quote";
-
+import Products from "../pages/Products";
+import ProductDetails from "../pages/ProductDetails";
 export default function Router() {
   return (
     <BrowserRouter>
@@ -31,7 +32,15 @@ export default function Router() {
           <Route path="/contact" element={<Contact />} />
 
           <Route path="/quote" element={<Quote />} />
+          <Route
+  path="/products"
+  element={<Products />}
+/>
 
+<Route
+  path="/products/:id"
+  element={<ProductDetails />}
+/>
         </Routes>
 
         <Footer />
