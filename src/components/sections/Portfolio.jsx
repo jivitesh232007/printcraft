@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Container from "../ui/Container";
 
 import bag from "../../assets/images/hero/bag.png";
@@ -28,12 +29,27 @@ const projects = [
   },
 ];
 
-export default function Portfolio() {
-  return (
-    <section className="py-28">
-      <Container>
+const filters = [
+  "All",
+  "Branding",
+  "Packaging",
+  "Marketing",
+  "Merchandise",
+];
 
-        {/* Heading */}
+export default function Portfolio() {
+  const [activeFilter, setActiveFilter] = useState("All");
+
+  const filteredProjects =
+    activeFilter === "All"
+      ? projects
+      : projects.filter(
+          (project) => project.category === activeFilter
+        );
+
+  return (
+    <section className="pb-20">
+      <Container>
 
         <div className="text-center">
 
@@ -51,50 +67,50 @@ export default function Portfolio() {
 
         </div>
 
-        {/* Filter Buttons */}
+        {/* Filters */}
 
-        <div className="mt-12 flex flex-wrap justify-center gap-4">
+        <div className="mt-10 flex flex-wrap justify-center gap-4">
 
-          <button className="rounded-full bg-[#FF6B00] px-6 py-3 font-semibold text-white">
-            All
-          </button>
+          {filters.map((filter) => (
 
-          <button className="rounded-full border px-6 py-3 hover:border-[#FF6B00] hover:text-[#FF6B00]">
-            Branding
-          </button>
+            <button
+              key={filter}
+              onClick={() => setActiveFilter(filter)}
+              className={`rounded-full border-2 px-6 py-3 font-semibold transition ${
+                activeFilter === filter
+                  ? "border-black bg-[#FF6B00] text-white"
+                  : "border-black bg-white hover:bg-[#FF6B00] hover:text-white"
+              }`}
+            >
+              {filter}
+            </button>
 
-          <button className="rounded-full border px-6 py-3 hover:border-[#FF6B00] hover:text-[#FF6B00]">
-            Packaging
-          </button>
-
-          <button className="rounded-full border px-6 py-3 hover:border-[#FF6B00] hover:text-[#FF6B00]">
-            Marketing
-          </button>
+          ))}
 
         </div>
 
-        {/* Portfolio Grid */}
+        {/* Grid */}
 
-        <div className="mt-16 grid gap-8 md:grid-cols-2">
+        <div className="mt-12 grid gap-8 md:grid-cols-2">
 
-          {projects.map((project) => (
+          {filteredProjects.map((project) => (
 
             <div
               key={project.title}
-              className="group overflow-hidden rounded-[36px] bg-white shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl"
+              className="group overflow-hidden rounded-[36px] border-2 border-black bg-white shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
             >
 
-              <div className="relative h-[360px] overflow-hidden">
+              <div className="relative m-6 h-[300px] overflow-hidden rounded-3xl border-2 border-black bg-[#FFF8F3]">
 
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="absolute inset-0 m-auto w-72 transition duration-500 group-hover:scale-110"
+                  className="absolute inset-0 m-auto w-64 transition duration-500 group-hover:scale-110"
                 />
 
                 <div className="absolute inset-0 flex items-center justify-center bg-[#FF6B00]/0 transition duration-500 group-hover:bg-[#FF6B00]/70">
 
-                  <button className="translate-y-10 rounded-full bg-white px-6 py-3 font-semibold opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                  <button className="translate-y-10 rounded-full border-2 border-black bg-white px-6 py-3 font-semibold opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                     View Project →
                   </button>
 
@@ -102,13 +118,13 @@ export default function Portfolio() {
 
               </div>
 
-              <div className="p-8">
+              <div className="px-8 pb-8">
 
                 <p className="text-sm font-semibold text-[#FF6B00]">
                   {project.category}
                 </p>
 
-                <h3 className="mt-2 text-2xl font-bold">
+                <h3 className="mt-2 text-2xl font-bold text-[#181818]">
                   {project.title}
                 </h3>
 

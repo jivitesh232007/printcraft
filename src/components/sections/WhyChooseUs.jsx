@@ -1,5 +1,6 @@
 import Container from "../ui/Container";
 import paperbox from "../../assets/images/hero/paperbox.png";
+import { Link } from "react-router-dom";
 
 import {
   CheckCircle2,
@@ -28,7 +29,7 @@ const points = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="py-28">
+    <section className="pb-20">
       <Container>
 
         <div className="grid items-center gap-16 lg:grid-cols-2">
@@ -37,7 +38,7 @@ export default function WhyChooseUs() {
 
           <div className="relative">
 
-            <div className="rounded-[40px] bg-white p-10 shadow-xl">
+            <div className="rounded-[40px] border-2 border-black bg-white p-10 shadow-xl">
 
               <img
                 src={paperbox}
@@ -74,7 +75,7 @@ export default function WhyChooseUs() {
 
                 <div
                   key={item.title}
-                  className="flex gap-5 rounded-3xl bg-white p-6 shadow-md"
+                  className="flex gap-5 rounded-3xl border border-black bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                 >
 
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-100 text-[#FF6B00]">
@@ -83,7 +84,7 @@ export default function WhyChooseUs() {
 
                   <div>
 
-                    <h3 className="font-bold">
+                    <h3 className="font-bold text-[#181818]">
                       {item.title}
                     </h3>
 
@@ -99,10 +100,13 @@ export default function WhyChooseUs() {
 
             </div>
 
-            <button className="mt-10 flex items-center gap-2 rounded-2xl bg-[#FF6B00] px-8 py-4 font-semibold text-white transition hover:bg-orange-600">
+            <Link
+              to="/about"
+              className="mt-10 inline-flex items-center gap-2 rounded-2xl bg-[#FF6B00] px-8 py-4 font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-orange-600"
+            >
               <CheckCircle2 size={20} />
               Learn More
-            </button>
+            </Link>
 
           </div>
 
