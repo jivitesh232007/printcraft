@@ -4,9 +4,9 @@ export default function ContactInfoCard({
   value,
 }) {
   return (
-    <div className="flex items-center gap-5 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <div className="flex items-center gap-5 rounded-3xl border-2 border-black bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
 
-      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-100 text-[#FF6B00]">
+      <div className="flex h-16 w-16 items-center justify-center rounded-2xl border-2 border-black bg-orange-100 text-[#FF6B00] transition-all duration-300 group-hover:scale-110">
         {icon}
       </div>
 

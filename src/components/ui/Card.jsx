@@ -8,15 +8,15 @@ export default function Card({
       className={`
         rounded-[32px]
         border
-        border-gray-100
+        border-black/10
         bg-white
-        shadow-sm
+        shadow-md
         p-8
         transition-all
         duration-300
         ${
           hover
-            ? "hover:-translate-y-2 hover:shadow-2xl"
+            ? "hover:-translate-y-2 hover:border-black/20 hover:shadow-2xl"
             : ""
         }
         ${className}

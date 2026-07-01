@@ -36,7 +36,7 @@ const categories = [
 
 export default function Categories() {
   return (
-    <section className="py-24">
+    <section className="pb-24">
       <Container>
 
         <div className="text-center">

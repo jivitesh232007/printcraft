@@ -1,9 +1,19 @@
+import PageHero from "../components/ui/PageHero";
+import ProductGrid from "../components/sections/ProductGrid";
+import CTA from "../components/sections/CTA";
+
 export default function Products() {
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <h1 className="text-6xl font-black">
-        Products Page
-      </h1>
-    </div>
+    <>
+      <PageHero
+        badge="Our Products"
+        title="Premium Printing Solutions"
+        description="Explore our wide range of high-quality printing products designed for businesses and individuals."
+      />
+
+      <ProductGrid />
+
+      <CTA />
+    </>
   );
 }

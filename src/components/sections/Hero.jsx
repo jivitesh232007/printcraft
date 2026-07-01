@@ -1,5 +1,6 @@
 import Container from "../ui/Container";
 import ProductMockup from "../ui/ProductMockup";
+import { Link } from "react-router-dom";
 
 import bag from "../../assets/images/hero/bag.png";
 import brochure from "../../assets/images/hero/brochure.png";
@@ -9,9 +10,9 @@ import cup from "../../assets/images/hero/cup.png";
 
 export default function Hero() {
   return (
-    <section className="pb-24">
+    <section className="pb-10">
       <Container>
-        <div className="grid min-h-[760px] items-center gap-16 lg:grid-cols-2">
+        <div className="grid min-h-[560px] items-center gap-10 lg:grid-cols-2">
 
           {/* LEFT SIDE */}
 
@@ -21,7 +22,7 @@ export default function Hero() {
               Premium Printing Studio
             </span>
 
-            <h1 className="mt-8 text-6xl xl:text-7xl font-black leading-[0.95] tracking-tight text-[#181818]">
+            <h1 className="mt-8 text-6xl font-black leading-[0.95] tracking-tight text-[#181818] xl:text-7xl">
               WE PRINT
               <br />
               <span className="text-[#FF6B00]">
@@ -38,13 +39,19 @@ export default function Hero() {
 
             <div className="mt-10 flex gap-6">
 
-              <button className="rounded-2xl bg-[#FF6B00] px-10 py-5 font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-orange-600 hover:shadow-xl">
+              <Link
+                to="/products"
+                className="rounded-2xl bg-[#FF6B00] px-10 py-5 font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-orange-600 hover:shadow-xl"
+              >
                 Explore Products →
-              </button>
+              </Link>
 
-              <button className="rounded-2xl border border-gray-300 bg-white px-10 py-5 font-semibold transition duration-300 hover:shadow-lg">
+              <Link
+                to="/portfolio"
+                className="rounded-2xl border border-gray-300 bg-white px-10 py-5 font-semibold transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              >
                 View Portfolio
-              </button>
+              </Link>
 
             </div>
 
@@ -55,11 +62,8 @@ export default function Hero() {
               <div className="flex -space-x-3">
 
                 <div className="h-12 w-12 rounded-full border-2 border-white bg-orange-300"></div>
-
                 <div className="h-12 w-12 rounded-full border-2 border-white bg-orange-400"></div>
-
                 <div className="h-12 w-12 rounded-full border-2 border-white bg-orange-500"></div>
-
                 <div className="h-12 w-12 rounded-full border-2 border-white bg-orange-600"></div>
 
               </div>
@@ -82,49 +86,44 @@ export default function Hero() {
 
           {/* RIGHT SIDE */}
 
-          <div className="relative flex h-[700px] items-center justify-center">
+          <div className="relative flex h-[600px] items-center justify-center">
 
-            {/* Soft Orange Glow */}
+            {/* Orange Glow */}
 
-            <div className="absolute h-[520px] w-[520px] rounded-full bg-orange-200 opacity-25 blur-[120px]"></div>
+            <div className="absolute h-[500px] w-[500px] rounded-full bg-orange-200 opacity-25 blur-[120px]"></div>
 
-            {/* Product Card */}
+            {/* Product Box */}
 
-            <div className="relative h-[650px] w-[650px] rounded-[40px] bg-white shadow-[0_35px_90px_rgba(0,0,0,0.08)]">
+            <div className="relative h-[560px] w-[560px] rounded-[40px] border-2 border-black bg-white shadow-[0_35px_90px_rgba(0,0,0,0.08)]">
 
               <ProductMockup
-                className="left-20 top-10 w-60 float-1"
                 image={paperbox}
                 alt="Packaging Box"
-                className="left-20 top-10 w-60"
+                className="left-20 top-10 w-60 float-1"
               />
 
               <ProductMockup
-              className="right-8 top-20 w-52 float-2"
                 image={bag}
                 alt="Shopping Bag"
-                className="right-8 top-20 w-52"
+                className="right-8 top-20 w-52 float-2"
               />
 
               <ProductMockup
-              className="left-44 top-56 w-[270px] float-3"
                 image={brochure}
                 alt="Brochure"
-                className="left-44 top-56 w-[270px]"
+                className="left-44 top-56 w-[270px] float-3"
               />
 
               <ProductMockup
-              className="left-10 bottom-16 w-48 float-4"
                 image={card}
                 alt="Business Card"
-                className="left-10 bottom-16 w-48"
+                className="left-10 bottom-16 w-48 float-4"
               />
 
               <ProductMockup
-              className="right-8 bottom-10 w-44 float-5"
                 image={cup}
                 alt="Coffee Mug"
-                className="right-8 bottom-10 w-44"
+                className="right-8 bottom-10 w-44 float-5"
               />
 
             </div>

@@ -1,5 +1,6 @@
 import Container from "../ui/Container";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function CTA() {
   return (
@@ -23,16 +24,17 @@ export default function CTA() {
             print solutions that leave a lasting impression.
           </p>
 
-          <button className="group mt-10 inline-flex items-center gap-3 rounded-2xl bg-white px-8 py-4 font-semibold text-[#FF6B00] transition-all duration-300 hover:scale-105">
-
+          <Link
+            to="/quote"
+            className="group mt-10 inline-flex items-center gap-3 rounded-2xl bg-white px-8 py-4 font-semibold text-[#FF6B00] transition-all duration-300 hover:scale-105"
+          >
             Get Free Quote
 
             <ArrowRight
               size={20}
-              className="transition-transform group-hover:translate-x-1"
+              className="transition-transform duration-300 group-hover:translate-x-1"
             />
-
-          </button>
+          </Link>
 
         </div>
 

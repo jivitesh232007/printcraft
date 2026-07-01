@@ -7,7 +7,7 @@ export default function Section({
 }) {
   return (
     <section
-      className={`py-24 ${className}`}
+      className={`py-16 ${className}`}
       style={{ background }}
     >
       <Container>

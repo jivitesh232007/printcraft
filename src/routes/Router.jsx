@@ -11,6 +11,8 @@ import Contact from "../pages/Contact";
 import Quote from "../pages/Quote";
 import Products from "../pages/Products";
 import ProductDetails from "../pages/ProductDetails";
+import FloatingButtons from "../components/ui/FloatingButtons";
+import NotFound from "../pages/NotFound";
 export default function Router() {
   return (
     <BrowserRouter>
@@ -41,7 +43,9 @@ export default function Router() {
   path="/products/:id"
   element={<ProductDetails />}
 />
+<Route path="*" element={<NotFound />} />
         </Routes>
+        <FloatingButtons />
 
         <Footer />
 

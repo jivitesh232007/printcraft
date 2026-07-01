@@ -6,7 +6,7 @@ export default function PageHero({
   description,
 }) {
   return (
-    <section className="bg-[#F6F2ED] py-28">
+    <section className="bg-[#F6F2ED] py-16">
 
       <Container>
 

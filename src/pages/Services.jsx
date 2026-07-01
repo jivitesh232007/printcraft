@@ -1,108 +1,87 @@
+import PageHero from "../components/ui/PageHero";
+import Section from "../components/ui/Section";
+
 import {
-  Palette,
-  Package,
   CreditCard,
+  Package,
+  BookOpen,
+  ShoppingBag,
   Gift,
-  Printer,
-  ArrowRight,
+  Image,
 } from "lucide-react";
 
 const services = [
   {
-    icon: <CreditCard size={34} />,
+    icon: <CreditCard size={36} />,
     title: "Business Cards",
-    desc: "Premium business cards with luxury finishes and custom designs.",
+    description:
+      "Premium business cards with matte, glossy, textured and luxury finishes.",
   },
   {
-    icon: <Package size={34} />,
-    title: "Packaging",
-    desc: "Custom product boxes, labels and premium packaging solutions.",
+    icon: <Package size={36} />,
+    title: "Packaging Solutions",
+    description:
+      "Custom product boxes, labels and packaging designed for your brand.",
   },
   {
-    icon: <Palette size={34} />,
-    title: "Brand Identity",
-    desc: "Complete branding materials that create lasting impressions.",
+    icon: <BookOpen size={36} />,
+    title: "Brochures & Flyers",
+    description:
+      "Marketing materials that communicate your business professionally.",
   },
   {
-    icon: <Gift size={34} />,
+    icon: <ShoppingBag size={36} />,
+    title: "Paper Bags",
+    description:
+      "Eco-friendly custom shopping bags for retail stores and events.",
+  },
+  {
+    icon: <Gift size={36} />,
     title: "Corporate Gifts",
-    desc: "Branded merchandise and promotional products for businesses.",
+    description:
+      "Custom mugs, diaries, pens and promotional merchandise.",
   },
   {
-    icon: <Printer size={34} />,
+    icon: <Image size={36} />,
     title: "Large Format Printing",
-    desc: "Banners, posters, standees and outdoor advertising materials.",
+    description:
+      "Banners, posters, standees and exhibition graphics with vibrant colors.",
   },
 ];
 
 export default function Services() {
   return (
-    <main>
+    <>
+      <PageHero
+        badge="Our Services"
+        title="Complete Printing Solutions"
+        description="Everything your business needs to build a professional brand identity."
+      />
 
-      {/* Hero */}
+      <Section>
 
-      <section className="bg-[#F6F2ED] py-28">
-
-        <div className="mx-auto max-w-7xl px-6 text-center">
-
-          <p className="font-semibold uppercase tracking-[4px] text-[#FF6B00]">
-            Our Services
-          </p>
-
-          <h1 className="mt-6 text-6xl font-black text-[#181818]">
-            Printing Solutions
-            <br />
-            For Every Business.
-          </h1>
-
-          <p className="mx-auto mt-8 max-w-3xl text-lg leading-8 text-gray-600">
-            From business cards to premium packaging,
-            PrintCraft offers complete printing and branding
-            solutions under one roof.
-          </p>
-
-        </div>
-
-      </section>
-
-      {/* Services */}
-
-      <section className="bg-white py-24">
-
-        <div className="mx-auto grid max-w-7xl gap-8 px-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
 
           {services.map((service) => (
 
             <div
               key={service.title}
-              className="group rounded-[32px] border border-gray-100 bg-white p-8 shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
+              className="rounded-[32px] bg-white p-8 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
             >
 
-              <div className="mb-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-100 text-[#FF6B00]">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-100 text-[#FF6B00]">
 
                 {service.icon}
 
               </div>
 
-              <h2 className="text-2xl font-bold">
-
+              <h2 className="mt-6 text-2xl font-bold">
                 {service.title}
-
               </h2>
 
-              <p className="mt-5 leading-8 text-gray-600">
-
-                {service.desc}
-
+              <p className="mt-4 leading-7 text-gray-600">
+                {service.description}
               </p>
-
-              <button className="mt-8 flex items-center gap-3 font-semibold text-[#FF6B00] transition hover:gap-5">
-
-                Learn More
-
-                <ArrowRight size={18} />
-
-              </button>
 
             </div>
 
@@ -110,8 +89,7 @@ export default function Services() {
 
         </div>
 
-      </section>
-
-    </main>
+      </Section>
+    </>
   );
 }
